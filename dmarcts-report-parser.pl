@@ -91,7 +91,7 @@ sub show_usage {
 	print " the current working directory, which defines a database server with credentials \n";
 	print " and (if used) an IMAP server with credentials. \n";
 	print "\n";
-	print " Additionaly, one of the following source options must be provided: \n";
+	print " Additionally, one of the following source options must be provided: \n";
 	print "        -i : Read reports from messages on IMAP server as defined in the \n";
 	print "             config file. \n";
 	print "        -m : Read reports from mbox file(s) provided in PATH. \n";
@@ -316,7 +316,7 @@ if ($reports_source == TS_IMAP) {
 	# module uses eval, so we use $@ instead of $!
 	or die "$scriptname: IMAP Failure: $@";
 
-	# This connection is finished this way because of the tradgedy of exchange...
+	# This connection is finished this way because of the tragedy of exchange...
 	$imap->User($imapuser);
 	$imap->Password($imappass);
 	$imap->login() or die "$scriptname: Could not login: $@";
@@ -455,7 +455,7 @@ if ($reports_source == TS_IMAP) {
 			}
 		}
 	}
-	if ($debug || $processInfo) { print "$scriptname: Processed $counts messages(s).\n"; }
+	if ($debug || $processInfo) { print "$scriptname: Processed $counts message(s).\n"; }
 }
 
 
@@ -481,7 +481,7 @@ sub moveToImapFolder {
 	my $newid = $imap->copy($imapfolder, [ $msg ]);
 	if (!$newid) {
 		warn "$scriptname: Error on moving (copy and delete) processed IMAP message: Could not COPY message to IMAP folder: <$imapfolder>!\n";
-		warn "$scriptname: Messsage will not be moved/deleted. [$@]\n";
+		warn "$scriptname: Message will not be moved/deleted. [$@]\n";
 	} else {
 		$imap->delete_message($msg)
 		or do {
@@ -659,7 +659,7 @@ sub getXMLFromMessage {
 			open(XML, "-|", "unzip", "-p", $location)
 			or $unzip = "unzip"; # Will never happen.
 
-			# Sadly unzip -p never failes, but we can check if the
+			# Sadly unzip -p never fails, but we can check if the
 			# filehandle points to an empty file and pretend it did
 			# not open/failed.
 			if (eof XML) {
@@ -730,7 +730,7 @@ sub getXMLFromZip {
 			open(XML, "-|", "unzip", "-p", $filename)
 			or $unzip = "unzip"; # Will never happen.
 
-			# Sadly unzip -p never failes, but we can check if the
+			# Sadly unzip -p never fails, but we can check if the
 			# filehandle points to an empty file and pretend it did
 			# not open/failed.
 			if (eof XML) {
@@ -915,7 +915,7 @@ sub storeXMLInDatabase {
 			my $rp_len = scalar(@$rp);
 			for ( my $i=0; $i < $rp_len; $i++ ) {
 				if ( $rp->[$i]->{'result'} eq "pass" ) {
-					# If any one dkim result is a "pass", this should yield an overall "pass" and immediately exit the for loop, ignoring any remaing results
+					# If any one dkim result is a "pass", this should yield an overall "pass" and immediately exit the for loop, ignoring any remaining results
 					# See
 					# RFC 6376, DomainKeys Identified Mail (DKIM) Signatures
 					# 	Section 4.2: https://tools.ietf.org/html/rfc6376#section-4.2 and
@@ -955,7 +955,7 @@ sub storeXMLInDatabase {
 			my $rp_len = scalar(@$rp);
 			for ( my $i=0; $i < $rp_len; $i++ ) {
 				if ( $rp->[$i]->{'result'} eq "pass" ) {
-					# If any one spf result is a "pass", this should yield an overall "pass" and immediately exit the for loop, ignoring any remaing results
+					# If any one spf result is a "pass", this should yield an overall "pass" and immediately exit the for loop, ignoring any remaining results
 					$spfresult = "pass";
 					last;
 				} else {

@@ -270,8 +270,11 @@ my $dbx_return = do $dbx_file;
 die "$scriptname: couldn't load DB definition for type $dbtype: $@" if $@;
 die "$scriptname: couldn't load DB definition for type $dbtype: $!" unless defined $dbx_return;
 
-my $dbh = DBI->connect("DBI:$dbtype:database=$dbname;host=$dbhost;port=$dbport",
-	$dbuser, $dbpass)
+my $dsn = "DBI:$dbtype:database=$dbname";
+$dsn .= ";host=$dbhost" if defined($dbhost) && length($dbhost);
+$dsn .= ";port=$dbport" if defined($dbport) && length($dbport);
+
+my $dbh = DBI->connect($dsn, $dbuser, $dbpass)
 or die "$scriptname: Cannot connect to database\n";
 if ($db_tx_support) {
 	$dbh->{AutoCommit} = 0;

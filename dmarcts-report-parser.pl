@@ -283,19 +283,21 @@ if ($reports_source == TS_IMAP) {
 	my $socketargs = '';
 	my $processedReport = 0;
 
-	# Disable verify mode for TLS support.
-	if ($imaptls == 1) {
-		if ( $tlsverify == 0 ) {
-			print "use tls without verify servercert.\n" if $debug;
-			$imapopt = [ SSL_verify_mode => SSL_VERIFY_NONE ];
-		} else {
-			print "use tls with verify servercert.\n" if $debug;
-			$imapopt = [ SSL_verify_mode => SSL_VERIFY_PEER, SSL_verifycn_scheme => 'imap', SSL_verifycn_name => $imapserver, SSL_hostname => $imapserver ];
-		}
-	# The whole point of setting this socket arg is so that we don't get the nasty warning
+	# Configure TLS/SSL certificate verification.
+	(my $imaphost = $imapserver) =~ s/:\d+$//;
+	my $ssl_opts;
+	if (defined($tlsverify) && $tlsverify == 0) {
+		print "using tls/ssl without verify servercert.\n" if $debug;
+		$ssl_opts = [ SSL_verify_mode => SSL_VERIFY_NONE ];
 	} else {
-		print "using ssl without verify servercert.\n" if $debug;
-		$socketargs = [ SSL_verify_mode => SSL_VERIFY_NONE ];
+		print "using tls/ssl with verify servercert.\n" if $debug;
+		$ssl_opts = [ SSL_verify_mode => SSL_VERIFY_PEER, SSL_verifycn_scheme => 'imap', SSL_verifycn_name => $imaphost, SSL_hostname => $imaphost ];
+	}
+
+	if ($imaptls == 1) {
+		$imapopt = $ssl_opts;
+	} else {
+		$socketargs = $ssl_opts;
 	}
   
 	print "connection to $imapserver with Ssl => $imapssl, User => $imapuser, Ignoresizeerrors => $imapignoreerror\n" if $debug;

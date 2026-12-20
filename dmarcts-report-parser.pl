@@ -59,7 +59,6 @@ use warnings;
 # Use these modules
 use Getopt::Long;
 use IO::Compress::Gzip qw(gzip $GzipError);
-#use Data::Dumper;
 use Mail::IMAPClient;
 use Mail::Mbox::MessageParser;
 use MIME::Base64 qw(encode_base64);
@@ -595,7 +594,6 @@ sub getXMLFromMessage {
 		if ($debug) {
 			print "This is a multipart attachment \n";
 		}
-		#print Dumper($ent->parts);
 
 		my $num_parts = $ent->parts;
 		for (my $i=0; $i < $num_parts; $i++) {
